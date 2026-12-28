@@ -9,7 +9,6 @@ import android.os.Build
 import android.support.v4.app.NotificationCompat
 import android.support.v4.app.NotificationManagerCompat
 import android.support.v4.app.TaskStackBuilder
-import android.util.Log
 import com.paybook.sync.R
 import com.paybook.sync.SyncModule
 import com.paybook.sync.entities.LinkingSiteEvent
@@ -55,7 +54,6 @@ class LinkingSiteEventNotifier(
       notificationManager.createNotificationChannel(channel)
 
     }
-    Log.e("NOTIFIER", event.toString())
     notificationBuilder.setDefaults(NotificationCompat.DEFAULT_ALL)
         .setPriority(NotificationCompat.PRIORITY_HIGH)
         .setSmallIcon(SyncModule.notificationIcon)

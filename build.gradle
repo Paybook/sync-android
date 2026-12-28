@@ -38,7 +38,7 @@ ext {
   archComponentsVersion = "1.1.1"
 
   groupieVersion = "2.1.0"
-  retrofitVersion = '2.4.0'
+  retrofitVersion = '2.5.0'
   circleImageViewVersion = '2.2.0'
 
   mockitoVersion = '1.10.19'
@@ -84,7 +84,7 @@ dependencies {
   implementation 'com.squareup.picasso:picasso:2.71828'
   implementation "de.hdodenhof:circleimageview:$circleImageViewVersion"
 
-  testImplementation 'junit:junit:4.12'
+  testImplementation 'junit:junit:4.13.2'
   androidTestImplementation 'com.android.support.test:runner:1.0.2'
   androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
 }

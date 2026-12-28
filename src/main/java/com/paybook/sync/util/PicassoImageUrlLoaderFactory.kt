@@ -1,6 +1,5 @@
 package com.paybook.sync.util
 
-import android.util.Log
 import android.webkit.URLUtil
 import com.paybook.core.imageLoader.ImageUrlLoader
 import com.paybook.core.imageLoader.ImageUrlLoaderFactory
@@ -20,7 +19,6 @@ class PicassoImageUrlLoaderFactory(
       } else {
         null
       }
-    Log.e("URL:", url)
     return PicassoImageUrlLoader(formattedUrl)
   }
 }
