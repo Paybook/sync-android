@@ -1,6 +1,5 @@
 package com.paybook.sync
 
-import android.util.Log
 import com.google.gson.Gson
 import io.reactivex.BackpressureStrategy.BUFFER
 import io.reactivex.Flowable
@@ -38,7 +37,6 @@ object AddAccountRxWebSocket {
           webSocket: WebSocket?,
           response: Response?
         ) {
-          Log.e("WS", "Connected")
         }
 
         override fun onMessage(
@@ -46,7 +44,6 @@ object AddAccountRxWebSocket {
           text: String?
         ) {
           val gson = Gson()
-          Log.e("WS", text)
           val payload = gson.fromJson(text, AddAccountWebSocketResponse::class.java)
           if (payload.code == 0) {
             throw UnexpectedSyncResponseException(text!!, url)
@@ -62,7 +59,6 @@ object AddAccountRxWebSocket {
           code: Int,
           reason: String?
         ) {
-          Log.e("WS", "Closed")
           e.onComplete()
         }
 
@@ -71,7 +67,6 @@ object AddAccountRxWebSocket {
           t: Throwable?,
           response: Response?
         ) {
-          Log.e("WS", "FAILED", t)
           if (t is EOFException) {
             val payload = AddAccountWebSocketResponse(code = 411)
             e.onNext(payload)

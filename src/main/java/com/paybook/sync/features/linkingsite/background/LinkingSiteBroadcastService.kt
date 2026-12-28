@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.Uri
-import android.util.Log
 import com.paybook.core.BaseService
 import com.paybook.core.exception.OnErrorNotImplementedException
 import com.paybook.sync.AddAccountRxWebSocket
@@ -64,10 +63,8 @@ class LinkingSiteBroadcastService : BaseService() {
           imageConverter.clear()
           stopSelf(startId)
         }
-        .doOnNext { Log.e("RX", it.toString()) }
         .map { build(organization, site, jobId, it, imageConverter) }
         .doOnComplete {
-          Log.e("RX", "Complete")
           repository.clear(jobId = jobId)
         }
         .flatMap {
@@ -75,13 +72,11 @@ class LinkingSiteBroadcastService : BaseService() {
               .andThen(Single.just(it))
               .toFlowable()
         }
-        .doOnNext { Log.e("FINAL", "$it") }
         .subscribe({ event: LinkingSiteEvent ->
           repository.saveEvent(event)
           val i = Intent(ACTION_LINKING_SITE_EVENT)
           i.putExtra(IK_DATA, event)
           sendOrderedBroadcast(i, SyncModule.permission)
-          Log.e("SUBSCRIPTION", event.toString())
         }) { e -> throw OnErrorNotImplementedException(e) }
 
     this.disposable!!.add(d)
